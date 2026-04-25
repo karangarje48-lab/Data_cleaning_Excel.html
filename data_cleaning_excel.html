@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Cleaning with Excel - Karan Garje</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+3:wght@400;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .card {
+    background: #fff;
+    width: 420px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .header, .footer {
+    background: #1a2a5e;
+    color: #fff;
+    text-align: center;
+    padding: 12px 16px;
+    font-family: 'Merriweather', serif;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+
+  .title {
+    text-align: center;
+    font-family: 'Merriweather', serif;
+    font-size: 22px;
+    color: #1a2a5e;
+    font-weight: 700;
+    padding: 16px 12px 10px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 12px 12px;
+  }
+
+  .item {
+    border: 1.5px solid #dde3ef;
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .item-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    background: #2a7a4f;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .item-title span {
+    font-weight: 700;
+    color: #2a7a4f;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .item-body {
+    font-size: 11.5px;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  .item-body .formula {
+    font-family: monospace;
+    font-size: 11px;
+    color: #1a2a5e;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .item-body ul {
+    padding-left: 14px;
+    margin-top: 3px;
+  }
+
+  .item-body li {
+    margin-bottom: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">Karan Garje</div>
+  <div class="title">DATA CLEANING WITH EXCEL</div>
+  <div class="grid">
+
+    <div class="item">
+      <div class="item-title"><div class="badge">1</div><span>Remove Duplicates</span></div>
+      <div class="item-body">
+        <span class="formula">Go to: Data → Remove Duplicates</span>
+        <ul>
+          <li>Helps clean repeated rows.</li>
+          <li>Useful when combining datasets or cleaning exported CRM data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title"><div class="badge">2</div><span>Trim Extra Spaces</span></div>
+      <div class="item-body">
+        <span class="formula">Use: =TRIM(A1)</span>
+        <ul>
+          <li>Removes unnecessary spaces before/after text.</li>
+          <li>Perfect for cleaning names or email addresses.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title"><div class="badge">3</div><span>Fix Inconsistent Text Case</span></div>
+      <div class="item-body">
+        <span class="formula">Use: UPPER(A1) – All caps<br>= LOWER(A1) – All small<br>= PROPER(A1) – Capitalize first letter</span>
+        <ul>
+          <li>Great for standardizing entries like city names or product titles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title"><div class="badge">4</div><span>Find and Replace</span></div>
+      <div class="item-body">
+        <span class="formula">Go to: Home → Find &amp; Select → Replace</span>
+        <ul>
+          <li>Replace missing values like "n/a", "null", or blank cells with "n/a".</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title"><div class="badge">5</div><span>Handle Missing Data</span></div>
+      <div class="item-body">
+        <span class="formula">Use filters to locate blanks.<br>=IF(A1="", "Missing", A1)</span>
+        <ul>
+          <li>Ensures consistency in analysis.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title"><div class="badge">6</div><span>Split Data into Columns</span></div>
+      <div class="item-body">
+        <span class="formula">Use: Data → Text to Columns</span>
+        <ul>
+          <li>Breaks combined data like "FirstName LastName" or "City, State" into separate columns.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title"><div class="badge">7</div><span>Use Flash Fill</span></div>
+      <div class="item-body">
+        <span class="formula">Shortcut: Ctrl + E</span>
+        <ul>
+          <li>Predicts and fills patterns—great for splitting or merging columns without formulas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title"><div class="badge">8</div><span>Data Validation</span></div>
+      <div class="item-body">
+        <span class="formula">Shortcut: Ctrl + E</span>
+        <ul>
+          <li>Prevents invalid entries (like text in a phone number field).</li>
+          <li>Add dropdowns for standard values.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title"><div class="badge">9</div><span>Convert Numbers Stored as Text</span></div>
+      <div class="item-body">
+        <span class="formula">⚠ Select the column warning icon → Convert to Number</span>
+        <ul>
+          <li>Ensures numerical operations (like SUM, AVERAGE) work correctly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title"><div class="badge">10</div><span>Remove Blank Rows</span></div>
+      <div class="item-body">
+        <span class="formula">Select the row → Right-click → Delete</span>
+        <ul>
+          <li>Or use filters to isolate and delete blank rows in bulk.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer">– Karan Garje –</div>
+</div>
+</body>
+</html>
